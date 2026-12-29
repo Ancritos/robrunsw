@@ -20,11 +20,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save playwright@1
-      - run: npx playwright install --with-deps chromium
       - run: node bot.js
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          METAFORGE_API_KEY: ${{ secrets.METAFORGE_API_KEY }}
       - name: Gorulen serverlari kaydet
         if: always()
         run: |
